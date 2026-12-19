@@ -17,7 +17,7 @@ query scratch data, and View assets remain untracked.
 
 ## Local refresh contract
 
-Requirements: Node.js 24+, pnpm 11.18.0, Docker available for the sandbox
+Requirements: Node.js 26.15.1, pnpm 11.18.0, Docker available for the sandbox
 Experiments, and a compatible installed public `niceeval` package. Credentials
 come only from the maintainer's local environment or untracked `.env`; never
 read, print, copy, or commit `.env`.
@@ -79,7 +79,7 @@ or pushes on their behalf.
 Most Experiments use the offline deterministic Direct Agent. It makes no
 provider call and does not use Docker. This does **not** make the complete
 refresh Docker-free: `sandbox-group` and `sandbox-reuse` use the deterministic
-Sandbox Agent with NiceEval's `dockerSandbox` and the pinned Node 24 image.
+Sandbox Agent with NiceEval's `dockerSandbox` and the pinned Node 26.15.1 image.
 Accordingly, a full `exp --rerun all` may pull/use Docker while still making no
 AI-provider call. The fixture is intentionally not converted to a provider
 agent.
