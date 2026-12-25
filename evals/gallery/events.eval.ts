@@ -84,6 +84,7 @@ export default defineEval({
       t.check("optional actual", includes("optional"))
         .optional()
         .label("Optional assertion is recorded without gating");
+      // niceeval-lint-disable-next-line assertion/constant-check -- synthetic matcher showcase
       t.check(true, equals(true)).gate().label("Explicit Boolean gate passes");
     });
 

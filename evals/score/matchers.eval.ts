@@ -46,7 +46,7 @@ export default defineScoreEval({
   tags: ["gallery", "score", "matchers"],
   async test(t) {
     const turn = await t.send("preview/events");
-    await turn.succeeded().orStop();
+    await turn.succeeded().gate().orStop();
 
     t.check("alpha", includes("alpha")).score(1).label("includes:matched");
     t.check("alpha", includes("beta")).score(1).label("includes:mismatched");
@@ -62,9 +62,13 @@ export default defineScoreEval({
     const undefinedValue: unknown = undefined;
     t.check(definedValue, isDefined<unknown>()).score(1).label("isDefined:matched");
     t.check(undefinedValue, isDefined<unknown>()).score(1).label("isDefined:mismatched");
+    // niceeval-lint-disable-next-line assertion/constant-check -- synthetic matcher showcase
     t.check(true, isTrue()).score(1).label("isTrue:matched");
+    // niceeval-lint-disable-next-line assertion/constant-check -- synthetic matcher showcase
     t.check(false, isTrue()).score(1).label("isTrue:mismatched");
+    // niceeval-lint-disable-next-line assertion/constant-check -- synthetic matcher showcase
     t.check(false, isFalse()).score(1).label("isFalse:matched");
+    // niceeval-lint-disable-next-line assertion/constant-check -- synthetic matcher showcase
     t.check(true, isFalse()).score(1).label("isFalse:mismatched");
     t.check({ value: 1 }, equals({ value: 1 })).score(1).label("equals:matched");
     t.check({ value: 1 }, equals({ value: 2 })).score(1).label("equals:mismatched");

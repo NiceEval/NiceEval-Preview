@@ -6,7 +6,7 @@ export default defineScoreEval({
   tags: ["gallery", "score", "high-tier"],
   async test(t) {
     const turn = await t.send("preview/state/score-high");
-    await turn.succeeded().orStop();
+    await turn.succeeded().gate().orStop();
 
     const quality = defineScoreMatch<string>({
       name: "high-tier deterministic quality",

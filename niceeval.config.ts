@@ -1,7 +1,10 @@
-import { defineConfig } from "niceeval";
+import { existsSync } from "node:fs";
 import { loadEnvFile } from "node:process";
+import { defineConfig } from "niceeval";
 
-loadEnvFile();
+if (existsSync(".env")) {
+  loadEnvFile();
+}
 
 export default defineConfig({
   name: {

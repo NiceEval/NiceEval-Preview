@@ -6,7 +6,7 @@ export default defineScoreEval({
   tags: ["gallery", "score", "divergent-tier"],
   async test(t) {
     const turn = await t.send("preview/state/score-divergent");
-    await turn.succeeded().orStop();
+    await turn.succeeded().gate().orStop();
 
     const quality = defineScoreMatch<string>({
       name: "divergent-tier deterministic quality",

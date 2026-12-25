@@ -6,7 +6,7 @@ export default defineScoreEval({
   tags: ["gallery", "score", "low-tier"],
   async test(t) {
     const turn = await t.send("preview/state/score-low");
-    await turn.succeeded().orStop();
+    await turn.succeeded().gate().orStop();
     t.check(turn.message, includes("never-present"))
       .score(10)
       .label("Low tier earns zero of its available Score");
