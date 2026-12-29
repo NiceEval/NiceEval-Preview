@@ -3,8 +3,6 @@ import {
   commandSucceeded,
   equals,
   includes,
-  isFalse,
-  isTrue,
   toolMatch,
 } from "niceeval/expect";
 
@@ -16,9 +14,9 @@ export default defineEval({
     await t.sandbox.writeText("workspace/modified.txt", "before-agent-change\n");
     await t.sandbox.writeText("workspace/delete-me.txt", "delete-me\n");
     await t.sandbox.writeBytes("workspace/seed.bin", new Uint8Array([78, 69]));
-    t.check(await t.sandbox.pathExists("workspace/delete-me.txt"), isTrue())
+    t.check(await t.sandbox.pathExists("workspace/delete-me.txt"), equals(true))
       .label("Seeded file exists before send");
-    t.check(await t.sandbox.pathExists("workspace/created.txt"), isFalse())
+    t.check(await t.sandbox.pathExists("workspace/created.txt"), equals(false))
       .label("Created file is absent before send");
 
     const nodeVersion = await t.sandbox.runCommand("node", ["--version"]);

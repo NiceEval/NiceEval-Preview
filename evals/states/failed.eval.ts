@@ -7,7 +7,7 @@ export default defineEval({
   async test(t) {
     const turn = await t.send("preview/state/failed");
     turn.succeeded().label("Execution itself completed");
-    t.check(turn.message, includes("DELIBERATE_EXPECTED_FAILURE_MARKER"))
+    t.check(turn.reply, includes("DELIBERATE_EXPECTED_FAILURE_MARKER"))
       .label("Deliberate report failure");
   },
 });

@@ -7,7 +7,7 @@ export default defineEval({
   async test(t) {
     const turn = await t.send("preview/state/pass");
     turn.succeeded().label("Pass turn completed");
-    t.check(turn.message, includes("preview/state/pass")).label("Pass marker");
+    t.check(turn.reply, includes("Completed")).label("Pass marker");
     turn.notCalledTool("forbidden_state_tool").label("Turn-level tool absence");
     turn.usedNoTools().label("Turn-level no-tools assertion");
     turn.noFailedActions().label("Turn-level failure absence");

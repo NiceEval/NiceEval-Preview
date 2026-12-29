@@ -1,7 +1,7 @@
 import {
   commandProjection,
   completeEvidenceCoverage,
-  createSessionSlot,
+  createSessionKey,
   defineAgent,
   notCommandProjection,
 } from "niceeval/adapter";
@@ -12,10 +12,10 @@ type PendingApproval = {
   readonly operationId: string;
 };
 
-const pendingApproval = createSessionSlot<PendingApproval>(
+const pendingApproval = createSessionKey<PendingApproval>(
   "niceeval-preview/pending-approval",
 );
-const turnNumber = createSessionSlot<number>("niceeval-preview/turn-number");
+const turnNumber = createSessionKey<number>("niceeval-preview/turn-number");
 
 function usage(multiplier = 1, observedCost = true): Usage {
   return {

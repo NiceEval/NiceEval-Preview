@@ -1,14 +1,12 @@
 import { defineExperiment } from "niceeval";
-import { PREVIEW_CODEX_MODEL, previewCodexAgent } from "../../agents/codex.ts";
-import { previewNodeSandbox } from "../../sandboxes/node.ts";
+import { deterministicAgent } from "../../agents/deterministic.ts";
 
 export default defineExperiment({
   description: "Low-cost, low-quality Score gallery baseline",
-  agent: previewCodexAgent,
-  model: PREVIEW_CODEX_MODEL,
-  sandbox: previewNodeSandbox(),
+  adapter: deterministicAgent,
+  model: "preview-score-low",
   reasoningEffort: "low",
-  flags: { condition: "low", runtime: "codex" },
+  flags: { condition: "low", offline: true },
   labels: { line: "score-gallery", condition: "low", rank: "low" },
   attempts: 2,
   earlyExit: true,

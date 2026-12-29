@@ -6,14 +6,14 @@ export default defineScoreEval({
   tags: ["gallery", "score", "high-tier"],
   async test(t) {
     const turn = await t.send("preview/state/score-high");
-    await turn.succeeded().gate().orStop();
+    await turn.succeeded().require();
 
     const quality = defineScoreMatch<string>({
       name: "high-tier deterministic quality",
       score: () => 0.65,
     });
 
-    t.check(turn.message, quality).gate(0)
+    t.check(turn.reply, quality).gate(0)
       .score(20)
       .label("High tier earns 65% of its available Score");
   },

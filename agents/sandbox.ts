@@ -4,7 +4,7 @@ import { shell } from "niceeval/sandbox";
 export const deterministicSandboxAgent = defineSandboxAgent({
   name: "preview-deterministic-sandbox",
   evidenceCoverage: completeEvidenceCoverage,
-  ensure: {
+  install: {
     identity: {
       agent: "preview-deterministic-sandbox",
       version: "1",

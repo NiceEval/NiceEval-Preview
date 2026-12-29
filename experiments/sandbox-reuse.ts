@@ -4,7 +4,7 @@ import { previewNodeSandbox } from "../sandboxes/node.ts";
 
 export default defineExperiment({
   description: "Independent sandboxReuse experiment with two sequential Attempts",
-  agent: deterministicSandboxAgent,
+  adapter: deterministicSandboxAgent,
   model: "preview-sandbox",
   flags: { lane: "sandbox-reuse", offline: true },
   labels: { line: "sandbox", lane: "sandbox-reuse" },

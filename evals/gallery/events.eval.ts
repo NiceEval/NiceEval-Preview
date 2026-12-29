@@ -1,9 +1,11 @@
 import { defineEval, type JsonValue } from "niceeval";
 import {
+  atMost,
   commandMatch,
   defineScoreMatch,
   equals,
   eventMatch,
+  hasLength,
   includes,
   isDefined,
   jsonMatch,
@@ -29,17 +31,17 @@ export default defineEval({
     const events = await t.send("preview/events");
 
     await t.group("Event gallery", async () => {
-      await events.succeeded().key("events-completed").label("Event turn completed").orStop();
+      await events.succeeded().label("Event turn completed").require();
       events.calledTool(
         toolMatch("lookup_fixture", {
           input: jsonMatch({ path: "fixtures/brief.txt" }),
           output: jsonMatch({ found: true }),
           status: "completed",
         }).exactly(1),
-      ).key("ordinary-tool").label("Ordinary tool completed");
+      ).label("Ordinary tool completed");
       events.calledTool(
         commandMatch("node", { argsStart: ["--version"], status: "completed" }).exactly(1),
-      ).key("command-projection").label("Command projection completed");
+      ).label("Command projection completed");
       events.toolOrder([
         toolMatch("lookup_fixture"),
         commandMatch("node", { argsStart: ["--version"] }),
@@ -53,7 +55,7 @@ export default defineEval({
         eventMatch("operation.finished", { tool: commandMatch("node") }),
         eventMatch("message", { role: "assistant", text: includes("PREVIEW_OK") }),
       ]).label("Event order is stable");
-      events.maxToolCalls(2).label("Exactly two tool calls fit the cap");
+      events.check(events.toolCalls, hasLength(atMost(2))).label("Exactly two tool calls fit the cap");
       events.notCalledTool("missing_preview_tool").label("Missing tool is absent");
       events.noFailedActions().label("All emitted actions completed");
       events.notEvent(eventMatch("message", { text: includes("MISSING_EVENT_MARKER") }))
@@ -62,9 +64,9 @@ export default defineEval({
       events.maxCost(0.01).label("Turn observed cost is bounded");
       const eventData: unknown = events.data;
       t.check(eventData, isDefined<unknown>("event gallery data")).label("Structured data exists");
-      t.check(events.message, exactSimilarity).gate(1)
+      t.check(events.reply, exactSimilarity).gate(1)
         .label("Measurement threshold is recorded");
-      t.check(events.message, defineScoreMatch({
+      t.check(events.reply, defineScoreMatch({
         name: "preview gate measurement",
         score: (value: string) => (value.includes("PREVIEW_OK") ? 1 : 0),
       })).gate(1).label("Measurement gate passes");
@@ -94,7 +96,7 @@ export default defineEval({
       typeof value === "object" && value !== null && !Array.isArray(value) &&
       value.fileCount === 1 && value.filename === "brief.txt",
     )).label("sendFile attachment reaches the Direct Agent");
-    t.check(attachment.message, includes("brief.txt"))
+    t.check(attachment.reply, includes("brief.txt"))
       .label("Attachment response names the supplied file");
     attachment.usedNoTools().label("Attachment turn used no tools");
     attachment.noFailedActions().label("Attachment turn has no failed actions");
@@ -114,7 +116,7 @@ export default defineEval({
       main.notCalledTool("missing_session_tool").label("Missing session tool is absent");
       main.noFailedActions().label("Main session has no failed actions");
       branch.calledTool(toolMatch("session_note").exactly(1)).label("Branch session is isolated");
-      t.check(second.message, includes("Session second reply"));
+      t.check(second.reply, includes("Session second reply"));
       const branchData = requireJson(branchTurn.data);
       t.check(branchData, jsonMatch({ marker: "first", ordinal: 1 }))
         .label("New session starts its own state");

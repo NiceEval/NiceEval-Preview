@@ -1,14 +1,12 @@
 import { defineExperiment } from "niceeval";
-import { PREVIEW_CODEX_MODEL, previewCodexAgent } from "../../agents/codex.ts";
-import { previewNodeSandbox } from "../../sandboxes/node.ts";
+import { deterministicAgent } from "../../agents/deterministic.ts";
 
 export default defineExperiment({
   description: "Distinct high-cost, lower-quality Score gallery condition",
-  agent: previewCodexAgent,
-  model: PREVIEW_CODEX_MODEL,
-  sandbox: previewNodeSandbox(),
+  adapter: deterministicAgent,
+  model: "preview-score-divergent",
   reasoningEffort: "medium",
-  flags: { condition: "divergent", runtime: "codex", alternateStrategy: true },
+  flags: { condition: "divergent", offline: true, alternateStrategy: true },
   labels: { line: "score-gallery", condition: "divergent", rank: "divergent" },
   attempts: 2,
   earlyExit: false,

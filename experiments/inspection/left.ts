@@ -1,13 +1,11 @@
 import { defineExperiment } from "niceeval";
-import { PREVIEW_CODEX_MODEL, previewCodexAgent } from "../../agents/codex.ts";
-import { previewNodeSandbox } from "../../sandboxes/node.ts";
+import { deterministicAgent } from "../../agents/deterministic.ts";
 
 export default defineExperiment({
-  description: "Real Codex left Run for View and Inspection dogfooding",
-  agent: previewCodexAgent,
-  model: PREVIEW_CODEX_MODEL,
-  sandbox: previewNodeSandbox(),
-  flags: { dogfood: "inspection", side: "left", runtime: "codex" },
+  description: "Deterministic left Run for fixed View and Inspection dogfooding",
+  adapter: deterministicAgent,
+  model: "inspection-left",
+  flags: { dogfood: "inspection", side: "left", offline: true },
   labels: { fixture: "fixed-view", side: "left" },
   evals: ["states/pass"],
 });

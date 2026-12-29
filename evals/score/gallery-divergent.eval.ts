@@ -6,13 +6,13 @@ export default defineScoreEval({
   tags: ["gallery", "score", "divergent-tier"],
   async test(t) {
     const turn = await t.send("preview/state/score-divergent");
-    await turn.succeeded().gate().orStop();
+    await turn.succeeded().require();
 
     const quality = defineScoreMatch<string>({
       name: "divergent-tier deterministic quality",
       score: () => 0.4,
     });
-    t.check(turn.message, quality).gate(0)
+    t.check(turn.reply, quality).gate(0)
       .score(20)
       .label("Divergent tier earns 40% of its available Score");
   },

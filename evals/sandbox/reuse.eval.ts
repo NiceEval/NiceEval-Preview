@@ -1,12 +1,12 @@
 import { defineEval } from "niceeval";
-import { commandSucceeded, includes, isFalse } from "niceeval/expect";
+import { commandSucceeded, equals, includes } from "niceeval/expect";
 
 export default defineEval({
   description: "Independent sandboxReuse lane reset between attempts",
   tags: ["sandbox", "reuse"],
   diff: { include: ["reuse/**"] },
   async test(t) {
-    t.check(await t.sandbox.pathExists("reuse/result.txt"), isFalse())
+    t.check(await t.sandbox.pathExists("reuse/result.txt"), equals(false))
       .label("Reset removed the previous Attempt result");
     await t.sandbox.runCommandOrThrow("mkdir", ["-p", "reuse"]);
     await t.sandbox.writeText("reuse/seed.txt", "prepared-outside-send\n");

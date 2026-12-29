@@ -3,7 +3,7 @@ import { deterministicAgent } from "../../agents/deterministic.ts";
 
 export default defineExperiment({
   description: "Pass gallery candidate selected by Eval metadata/tags with full attempts",
-  agent: deterministicAgent,
+  adapter: deterministicAgent,
   model: "preview-candidate",
   reasoningEffort: "medium",
   flags: { condition: "candidate", offline: true, richerContext: true },

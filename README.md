@@ -7,7 +7,7 @@ first-party View, View assets, and Netlify deployment; this repository owns the
 declared Experiments and the reviewed Record.
 
 ```text
-all declared Experiments → .niceeval/record.sqlite → query | view
+all declared Experiments → .niceeval/record.sqlite → show | view
 ```
 
 There are no JavaScript orchestration scripts and no CI in this repository.
@@ -22,19 +22,21 @@ Experiments, and a compatible installed public `niceeval` package. Credentials
 come only from the maintainer's local environment or untracked `.env`; never
 read, print, copy, or commit `.env`.
 
-Start by installing and typechecking the consumer:
+Start by installing, typechecking, and linting the consumer:
 
 ```bash
 corepack enable
 pnpm install --frozen-lockfile
 pnpm typecheck
+pnpm exec niceeval lint
 ```
 
-Discover the complete declared Experiment catalog before spending provider or
-Docker resources. Do not add an Experiment/eval selector, tag filter, or a
-repository-maintained selection list:
+Discover the complete declared Eval and Experiment catalog before spending
+provider or Docker resources. Do not add an Experiment/eval selector, tag
+filter, or a repository-maintained selection list:
 
 ```bash
+pnpm exec niceeval exp list --evals
 pnpm exec niceeval exp list --json
 ```
 
@@ -50,7 +52,8 @@ Review the canonical Record through NiceEval's public readers.
 logs, or commits. Stop the local View after review.
 
 ```bash
-pnpm exec niceeval query discover
+pnpm exec niceeval show
+pnpm exec niceeval show --json
 pnpm exec niceeval view --no-open --port 41739
 ```
 
@@ -88,8 +91,8 @@ agent.
 
 - The tracked `.niceeval/record.sqlite` is the one portable input;
   it may contain sensitive Run content and needs human review before commit.
-- `query` is for machine inspection; `show` and `view` are public human review
-  surfaces. All read sealed facts only.
+- `show --json` is for machine inspection; `show` and `view` are public human
+  review surfaces. All read sealed facts only.
 - No Report, Page, Analysis, custom renderer, theme, HTML export, static-site
   build, Netlify configuration, deployment hook, or CI belongs here.
 - NiceEval itself owns publication atomicity and graceful portability. This

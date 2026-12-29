@@ -1,7 +1,7 @@
-import { defineEval, defineJudge } from "niceeval";
+import { defineEval } from "niceeval";
+import { defineJudge } from "niceeval/expect";
 
 const judging = defineJudge({
-  name: "preview-judge-unavailable",
   rubric: "Does the reply name judge-unavailable?",
 });
 
@@ -11,7 +11,7 @@ export default defineEval({
   async test(t) {
     const turn = await t.send("preview/state/judge-unavailable");
     turn.succeeded().label("Direct Agent completed before Judge evaluation");
-    const material = { input: turn.input, reply: turn.message };
+    const material = { input: turn.input, reply: turn.reply };
     turn.check(material, judging)
       .gate(1)
       .label("Zero-network unavailable Judge");

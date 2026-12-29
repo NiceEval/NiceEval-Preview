@@ -3,7 +3,7 @@ import { deterministicAgent } from "../../agents/deterministic.ts";
 
 export default defineExperiment({
   description: "Pass gallery baseline with strict sequential early exit",
-  agent: deterministicAgent,
+  adapter: deterministicAgent,
   model: "preview-baseline",
   reasoningEffort: "low",
   flags: { condition: "baseline", offline: true },

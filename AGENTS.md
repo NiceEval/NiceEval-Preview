@@ -5,24 +5,27 @@ owns the candidate, Netlify site/check, reader, Inspection, first-party View,
 View assets, links, and UI; this repository owns the declared Experiments and
 one human-reviewed, tracked canonical `.niceeval/record.sqlite`.
 
-- Keep eval and Agent imports on public `niceeval`, `niceeval/adapter`, and
-  `niceeval/expect` exports. Never import a sibling checkout's source files.
+- Keep eval and Agent imports on public `niceeval`, `niceeval/adapter`,
+  `niceeval/expect`, and `niceeval/sandbox` exports. Never import a sibling
+  checkout's source files.
 - There are no repository orchestration scripts or CI. A maintainer refreshes
-  locally via `pnpm exec niceeval exp list --json` and selector-free
+  locally via `pnpm exec niceeval lint`, `pnpm exec niceeval exp list --evals`,
+  `pnpm exec niceeval exp list --json`, and selector-free
   `pnpm exec niceeval exp --rerun all`. A successful graceful exit closes and
   checkpoints the canonical Record; there is no separate export step. Review
-  it via public `niceeval query`, `niceeval show`, and `niceeval view`. The
-  NiceEval repository's Preview build resolves the latest `origin/main`, records
-  that exact commit in its build receipt, then validates and reads the Record.
+  it via public `niceeval show` (`--json` for machine inspection) and
+  `niceeval view`. The NiceEval repository's Preview build resolves the latest
+  `origin/main`, records that exact commit in its build receipt, then validates
+  and reads the Record.
 - The deterministic Direct Agent is offline and provider-free: it must not read
   secrets, call providers, use `fetch`, or access the network. Do not claim the
   full fixture is Docker-free: the declared sandbox Experiments use the
   deterministic Sandbox Agent and real `dockerSandbox` execution.
-- Read Record facts only through `niceeval query`, `niceeval show`, and
-  `niceeval view`. Do not inspect SQLite as a private data format.
-- `query` is for AI and CI. `view` is for people. Do not add `show`,
-  `insight`, Report/Page/Analysis definitions, custom themes, renderers, or
-  static HTML export.
+- Read Record facts only through `niceeval show` and `niceeval view`. Do not
+  inspect SQLite as a private data format.
+- `show --json` is for AI and CI; `show` and `view` are for people. Do not add
+  custom `insight`, Report/Page/Analysis definitions, custom themes, renderers,
+  or static HTML export.
 - Keep `package.json` on the public `niceeval` range. A parent agent may link
   an unreleased candidate only for final acceptance; remove any temporary
   workspace override and `link:` lock entries before committing.
@@ -46,9 +49,11 @@ installed:
 ```bash
 pnpm install --frozen-lockfile
 pnpm typecheck
+pnpm exec niceeval lint
+pnpm exec niceeval exp list --evals
 pnpm exec niceeval exp list --json
 pnpm exec niceeval exp --rerun all
-pnpm exec niceeval query discover
+pnpm exec niceeval show --json
 pnpm exec niceeval view --no-open --port 41739
 git status --short
 ```
