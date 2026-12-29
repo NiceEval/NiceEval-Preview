@@ -3,7 +3,7 @@
 This repository is a declaration-only, real Preview data consumer. NiceEval
 owns the candidate, Netlify site/check, reader, Inspection, first-party View,
 View assets, links, and UI; this repository owns the declared Experiments and
-one human-reviewed, tracked canonical `.niceeval/record.sqlite`.
+one human-reviewed, tracked canonical `.niceeval/record-4.sqlite`.
 
 - Keep eval and Agent imports on public `niceeval`, `niceeval/adapter`,
   `niceeval/expect`, and `niceeval/sandbox` exports. Never import a sibling
@@ -29,7 +29,7 @@ one human-reviewed, tracked canonical `.niceeval/record.sqlite`.
 - Keep `package.json` on the public `niceeval` range. A parent agent may link
   an unreleased candidate only for final acceptance; remove any temporary
   workspace override and `link:` lock entries before committing.
-- `.niceeval/record.sqlite` is the sole tracked product Record. Never commit
+- `.niceeval/record-4.sqlite` is the sole tracked product Record. Never commit
   WAL/SHM files, staging databases, locks, static output, query scratch files,
   View assets, credentials, or `.env`.
 - Do not fabricate or copy a database. The tracked Record must be produced by

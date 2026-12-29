@@ -1,13 +1,13 @@
 # NiceEval Preview
 
 This is a declaration-only, real Preview data repository. Its committed product
-input is exactly one canonical SQLite Record at `.niceeval/record.sqlite`.
+input is exactly one canonical SQLite Record at `.niceeval/record-4.sqlite`.
 NiceEval owns the reader, Inspection,
 first-party View, View assets, and Netlify deployment; this repository owns the
 declared Experiments and the reviewed Record.
 
 ```text
-all declared Experiments → .niceeval/record.sqlite → show | view
+all declared Experiments → .niceeval/record-4.sqlite → show | view
 ```
 
 There are no JavaScript orchestration scripts and no CI in this repository.
@@ -58,7 +58,7 @@ pnpm exec niceeval view --no-open --port 41739
 ```
 
 The invocation's graceful exit closes its writer, checkpoints and truncates the
-WAL, and validates `.niceeval/record.sqlite` for direct movement. There is no
+WAL, and validates `.niceeval/record-4.sqlite` for direct movement. There is no
 snapshot/export/compact/verify step. Runs may remain active; only atomically
 published Attempts are visible to readers.
 
@@ -89,7 +89,7 @@ agent.
 
 ## Boundaries
 
-- The tracked `.niceeval/record.sqlite` is the one portable input;
+- The tracked `.niceeval/record-4.sqlite` is the one portable input;
   it may contain sensitive Run content and needs human review before commit.
 - `show --json` is for machine inspection; `show` and `view` are public human
   review surfaces. All read sealed facts only.
